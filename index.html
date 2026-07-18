@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of S Abhinav - Aspiring Aerospace Design Engineer">
+    <title>S Abhinav | Aerospace Design Engineer</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            /* Light Mode (Default) */
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --text-muted: #64748b;
+            --primary-blue: #0f172a; /* Deep Space Blue */
+            --accent-blue: #2563eb;  /* Sky Blue */
+            --accent-hover: #1d4ed8;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --header-text: #ffffff;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark Mode Overrides */
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --primary-blue: #1e293b; /* Lighter background for header in dark mode */
+            --accent-blue: #3b82f6;
+            --accent-hover: #60a5fa;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --header-text: #f1f5f9;
+            --tag-bg: #334155;
+            --tag-text: #bae6fd;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER / HERO SECTION --- */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--header-text);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dark Mode Toggle Button */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* --- NAME ANIMATION (Gradient Flow) --- */
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            
+            /* Gradient Settings */
+            background: linear-gradient(
+                to right, 
+                #22d3ee, 
+                #3b82f6, 
+                #a855f7, 
+                #ec4899,
+                #22d3ee
+            ); /* Cyan -> Blue -> Purple -> Pink -> Cyan Loop */
+            background-size: 200% auto;
+            
+            /* Text Clip Magic */
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent; /* Fallback */
+            
+            /* Animation: Combine Slide In + Gradient Flow */
+            opacity: 0; /* Starts hidden for slideIn */
+            animation: 
+                slideInDown 1s ease-out forwards, 
+                gradientFlow 3s linear infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.5s forwards;
+        }
+
+        .hero-content .bio {
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.8s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 0.9; }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 1s forwards;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- SCROLL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- SECTION TITLES --- */
+        .section-title {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-blue);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- SKILLS GRID --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--accent-blue);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 3px;
+            font-weight: 600;
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .project-role {
+            font-style: italic;
+            color: var(--text-muted);
+        }
+        
+        .project-card p {
+            color: var(--text-color);
+        }
+
+        .project-tech {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- EDUCATION & CONTACT --- */
+        .education-item {
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        .school-name { font-size: 1.25rem; font-weight: bold; color: var(--text-color); }
+        .degree { font-size: 1.1rem; color: var(--text-color); }
+        .year { color: var(--text-muted); font-size: 0.9rem; }
+
+        footer {
+            background: var(--primary-blue);
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-weight: bold;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            border-color: var(--accent-blue);
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title { font-size: 1.75rem; }
+            .project-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+            🌙
+        </button>
+        <div class="container hero-content">
+            <!-- Animated Gradient Text -->
+            <h1>S Abhinav</h1>
+            <div class="subtitle">Mechanical Engineering Student | Aspiring Aerospace Design Engineer</div>
+            <p class="bio">
+                Driven by the challenge of shaping the next generation of aerospace systems. 
+                I combine mechanical engineering principles with design thinking to build solutions 
+                that redefine what’s possible in the skies.
+            </p>
+            <!-- DIRECT GMAIL LINK -->
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=abhinavsuresh05@gmail.com" target="_blank" class="cta-button">Contact Me</a>
+        </div>
+    </header>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title reveal">Technical Expertise</h2>
+            <div class="skills-grid">
+                <!-- Design Skills -->
+                <div class="skill-card reveal">
+                    <h3>Design & CAD</h3>
+                    <span class="tag">SolidWorks</span>
+                    <span class="tag">CATIA</span>
+                    <span class="tag">AutoCAD</span>
+                    <span class="tag">Fusion 360</span>
+                    <span class="tag">Prototyping</span>
+                </div>
+                
+                <!-- Analysis Skills -->
+                <div class="skill-card reveal">
+                    <h3>Engineering Analysis</h3>
+                    <span class="tag">Thermodynamics</span>
+                    <span class="tag">Fluid Mechanics</span>
+                    <span class="tag">ANSYS (FEA)</span>
+                    <span class="tag">MatLab</span>
+                </div>
+
+                <!-- Creative Tools (NEW) -->
+                <div class="skill-card reveal">
+                    <h3>Creative & Media</h3>
+                    <span class="tag">Canva</span>
+                    <span class="tag">CapCut</span>
+                    <span class="tag">Lightroom</span>
+                    <span class="tag">DaVinci Resolve</span>
+                </div>
+
+                <!-- Professional Skills -->
+                <div class="skill-card reveal">
+                    <h3>Professional</h3>
+                    <span class="tag">MS Office</span>
+                    <span class="tag">Design Thinking</span>
+                    <span class="tag">Team Leadership</span>
+                    <span class="tag">Problem Solving</span>
+                    <span class="tag">Tech Communication</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title reveal">Featured Projects</h2>
+
+            <!-- PROJECT 1 -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <span class="project-title">Aerospace Component Design</span>
+                    <span class="project-role">Lead Designer</span>
+                </div>
+                <p>
+                    Developed a conceptual design for a high-lift wing mechanism to improve lift efficiency during takeoff. 
+                    Conducted initial stress analysis and material selection to ensure structural integrity under load.
+                </p>
+                <div class="project-tech">
+                    <strong>Tools:</strong> SolidWorks, ANSYS, Excel
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <span class="project-title">Mechanical Systems Analysis</span>
+                    <span class="project-role">Researcher</span>
+                </div>
+                <p>
+                    Analyzed the thermodynamic efficiency of a theoretical jet propulsion cycle. 
+                    Calculated thrust and fuel consumption parameters to optimize performance for specific flight conditions.
+                </p>
+                <div class="project-tech">
+                    <strong>Tools:</strong> MATLAB, Thermodynamics Principles
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title reveal">Education</h2>
+            <div class="education-item reveal">
+                <div class="school-name">Bangalore Institute of Technology</div>
+                <div class="degree">Bachelor of Engineering in Mechanical Engineering</div>
+                <div class="year">2022 - 2026 (Expected)</div>
+                <p style="margin-top: 10px; color: var(--text-color);">
+                    <strong>Relevant Coursework:</strong> Design of Machine Elements, Fluid Mechanics, Thermodynamics, Strength of Materials.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container reveal">
+            <h3>S Abhinav</h3>
+            <p>Bangalore, India</p>
+            <div class="social-links">
+                <!-- LINKEDIN -->
+                <a href="https://www.linkedin.com/in/abhinav-s-677240305" target="_blank">LinkedIn</a>
+                <!-- GITHUB -->
+                <a href="https://github.com/Abs005" target="_blank">GitHub</a>
+                <!-- DIRECT GMAIL -->
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=abhinavsuresh05@gmail.com" target="_blank">Email</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;">&copy; 2025 S Abhinav. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR TOGGLE & ANIMATIONS -->
+    <script>
+        // --- THEME TOGGLE LOGIC ---
+        const toggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        
+        // Check for saved user preference
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            htmlElement.setAttribute('data-theme', currentTheme);
+            updateIcon(currentTheme);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            let theme = htmlElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                htmlElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                updateIcon('light');
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                updateIcon('dark');
+            }
+        });
+
+        function updateIcon(theme) {
+            toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // --- SCROLL ANIMATION OBSERVER ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
